@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetNote - Live Meeting Notes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <header>
+    <div class="logo"><span class="dot"></span>MeetNote</div>
+    <nav>
+      <button class="tab active" data-tab="meeting">Meeting</button>
+      <button class="tab" data-tab="history">History</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- MEETING TAB -->
+    <section id="tab-meeting" class="panel">
+      <div class="hero">
+        <h1>Talk. <span class="grad">We write.</span></h1>
+        <p>Live transcription, instant summary, and a PDF in your inbox.</p>
+      </div>
+
+      <div class="card" id="setup">
+        <input id="title" placeholder="Meeting title (e.g. Sprint Planning)">
+        <input id="email" type="email" placeholder="Send notes to email (optional)">
+        <button id="startBtn" class="btn primary">Start Meeting</button>
+      </div>
+
+      <div class="card hidden" id="live">
+        <div class="live-top">
+          <div class="orb" id="orb"></div>
+          <div>
+            <div class="status" id="status">Recording...</div>
+            <div class="timer" id="timer">00:00</div>
+          </div>
+          <button id="stopBtn" class="btn danger">Finish</button>
+        </div>
+        <h3>Live Transcript</h3>
+        <div class="transcript" id="transcript"><p class="muted">Listening... first text appears in a few seconds.</p></div>
+      </div>
+
+      <div class="card hidden" id="result">
+        <h2 id="resTitle">Meeting Notes</h2>
+        <p class="muted" id="emailStatus"></p>
+        <label>Summary</label><textarea id="resSummary" rows="4"></textarea>
+        <label>Decisions</label><textarea id="resDecisions" rows="3"></textarea>
+        <label>Action Items</label><textarea id="resActions" rows="4"></textarea>
+        <div class="row">
+          <button id="saveBtn" class="btn primary">Save Edits</button>
+          <a id="pdfBtn" class="btn ghost" href="#" target="_blank">Download PDF</a>
+          <button id="newBtn" class="btn ghost">New Meeting</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section id="tab-history" class="panel hidden">
+      <div class="card">
+        <input id="search" placeholder="Search meetings and transcripts...">
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

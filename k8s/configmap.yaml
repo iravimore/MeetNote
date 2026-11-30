@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: meetnote-config
+data:
+  WHISPER_MODEL: "base"
+  DB_PATH: "/code/data/meetnote.db"
+  PDF_DIR: "/code/data/pdfs"
+  SMTP_HOST: "smtp.gmail.com"
+  SMTP_PORT: "587"
